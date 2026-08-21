@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyTools - 공부 도구 모음</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        color: #222;
+    }
+
+    header {
+        background: #ffffff;
+        padding: 25px 20px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    header h1 {
+        margin: 0 0 8px;
+    }
+
+    header p {
+        margin: 0;
+        color: #666;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 15px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .card h2 {
+        margin-top: 0;
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 11px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    button {
+        background: #222;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.85;
+    }
+
+    .result {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f1f3f6;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+        min-height: 20px;
+    }
+
+    #timer {
+        font-size: 42px;
+        text-align: center;
+        margin: 20px 0;
+        font-weight: bold;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    .buttons button {
+        flex: 1;
+    }
+
+    footer {
+        text-align: center;
+        padding: 30px;
+        color: #777;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 StudyTools</h1>
+    <p>공부할 때 필요한 간단한 도구 모음</p>
+</header>
+
+<div class="container">
+
+    <div class="grid">
+
+        <!-- D-Day -->
+        <div class="card">
+            <h2>📅 시험 D-Day</h2>
+
+            <input type="date" id="examDate">
+
+            <button onclick="calculateDday()">
+                D-Day 계산
+            </button>
+
+            <div class="result" id="ddayResult">
+                날짜를 선택하세요.
+            </div>
+        </div>
+
+
+        <!-- 타이머 -->
+        <div class="card">
+            <h2>⏱️ 공부 타이머</h2>
+
+            <div id="timer">25:00</div>
+
+            <div class="buttons">
+                <button onclick="startTimer()">시작</button>
+                <button onclick="pauseTimer()">정지</button>
+                <button onclick="resetTimer()">초기화</button>
+            </div>
+        </div>
+
+
+        <!-- 계산기 -->
+        <div class="card">
+            <h2>🧮 계산기</h2>
+
+            <input type="number" id="num1" placeholder="첫 번째 숫자">
+
+            <select id="operator">
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+
+            <input type="number" id="num2" placeholder="두 번째 숫자">
+
+            <button onclick="calculate()">
+                계산
+            </button>
+
+            <div class="result" id="calcResult">
+                결과
+            </div>
+        </div>
+
+
+        <!-- 단위 변환 -->
+        <div class="card">
+            <h2>🔄 단위 변환</h2>
+
+            <input type="number" id="km" placeholder="킬로미터 입력">
+
+            <button onclick="convertKm()">
+                km → m 변환
+            </button>
+
+            <div class="result" id="unitResult">
+                결과
+            </div>
+        </div>
+
+
+        <!-- 랜덤 뽑기 -->
+        <div class="card">
+            <h2>🎲 랜덤 뽑기</h2>
+
+            <input
+                type="text"
+                id="randomInput"
+                placeholder="예: 철수, 영희, 민수"
+            >
+
+            <button onclick="randomPick()">
+                랜덤 선택
+            </button>
+
+            <div class="result" id="randomResult">
+                결과
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    StudyTools © 2026
+</footer>
+
+
+<script>
+
+/* =========================
+   D-Day 계산기
+========================= */
+
+function calculateDday() {
+
+    const input = document.getElementById("examDate").value;
+
+    if (!input) {
+        document.getElementById("ddayResult").innerText =
+            "날짜를 선택하세요.";
+        return;
+    }
+
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    const target = new Date(input);
+
+    target.setHours(0, 0, 0, 0);
+
+    const difference =
+        Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+
+    let message;
+
+    if (difference > 0) {
+        message = `D-${difference}`;
+    }
+    else if (difference === 0) {
+        message = "🎉 오늘입니다!";
+    }
+    else {
+        message = `시험이 ${Math.abs(difference)}일 지났습니다.`;
+    }
+
+    document.getElementById("ddayResult").innerText = message;
+}
+
+
+/* =========================
+   공부 타이머
+========================= */
+
+let timerSeconds = 25 * 60;
+let timerInterval = null;
+
+function updateTimer() {
+
+    const minutes =
+        Math.floor(timerSeconds / 60);
+
+    const seconds =
+        timerSeconds % 60;
+
+    document.getElementById("timer").innerText =
+        String(minutes).padStart(2, "0")
+        + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+
+function startTimer() {
+
+    if (timerInterval !== null) return;
+
+    timerInterval = setInterval(() => {
+
+        if (timerSeconds > 0) {
+
+            timerSeconds--;
+
+            updateTimer();
+
+        } else {
+
+            clearInterval(timerInterval);
+
+            timerInterval = null;
+
+            alert("🎉 공부 시간이 끝났습니다!");
+        }
+
+    }, 1000);
+}
+
+
+function pauseTimer() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+}
+
+
+function resetTimer() {
+
+    pauseTimer();
+
+    timerSeconds = 25 * 60;
+
+    updateTimer();
+}
+
+
+/* =========================
+   계산기
+========================= */
+
+function calculate() {
+
+    const num1 =
+        Number(document.getElementById("num1").value);
+
+    const num2 =
+        Number(document.getElementById("num2").value);
+
+    const operator =
+        document.getElementById("operator").value;
+
+    let result;
+
+    if (operator === "+") {
+        result = num1 + num2;
+    }
+
+    else if (operator === "-") {
+        result = num1 - num2;
+    }
+
+    else if (operator === "*") {
+        result = num1 * num2;
+    }
+
+    else if (operator === "/") {
+
+        if (num2 === 0) {
+            result = "0으로 나눌 수 없습니다.";
+        } else {
+            result = num1 / num2;
+        }
+    }
+
+    document.getElementById("calcResult").innerText =
+        result;
+}
+
+
+/* =========================
+   단위 변환
+========================= */
+
+function convertKm() {
+
+    const km =
+        Number(document.getElementById("km").value);
+
+    if (isNaN(km)) {
+        document.getElementById("unitResult").innerText =
+            "숫자를 입력하세요.";
+        return;
+    }
+
+    const meter = km * 1000;
+
+    document.getElementById("unitResult").innerText =
+        `${km} km = ${meter} m`;
+}
+
+
+/* =========================
+   랜덤 뽑기
+========================= */
+
+function randomPick() {
+
+    const input =
+        document.getElementById("randomInput").value;
+
+    const people =
+        input
+        .split(",")
+        .map(item => item.trim())
+        .filter(item => item !== "");
+
+    if (people.length === 0) {
+
+        document.getElementById("randomResult").innerText =
+            "이름을 입력하세요.";
+
+        return;
+    }
+
+    const randomIndex =
+        Math.floor(Math.random() * people.length);
+
+    document.getElementById("randomResult").innerText =
+        "🎯 " + people[randomIndex];
+}
+
+</script>
+
+</body>
+  </html>
