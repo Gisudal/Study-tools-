@@ -3,155 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Helper</title>
+<title>StudyTools - 공부 도구 모음</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;
-  font-family:Arial,"Noto Sans KR",sans-serif;
-  background:#f4f6fb;
-  color:#20242c;
-  transition:.25s;
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f7fb;
+    color:#222;
+    transition:.25s;
 }
+
 body.dark{
-  background:#11151c;
-  color:#f2f4f8;
+    background:#12151b;
+    color:#eee;
 }
+
 header{
-  padding:20px;
-  text-align:center;
-  background:#4f67e8;
-  color:white;
+    background:#fff;
+    padding:25px 20px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+    transition:.25s;
 }
-header h1{margin:0 0 6px}
-header p{margin:0;opacity:.9}
 
-nav{
-  display:flex;
-  gap:8px;
-  padding:10px;
-  overflow-x:auto;
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:0 2px 8px #0001;
+.dark header{
+    background:#1c2129;
+    border-color:#333;
 }
-.dark nav{background:#1b2029}
 
-nav button{
-  border:0;
-  padding:10px 14px;
-  border-radius:10px;
-  background:#eef1f8;
-  cursor:pointer;
-  white-space:nowrap;
+header h1{
+    margin:0 0 8px;
 }
-.dark nav button{background:#2a303b;color:white}
+
+header p{
+    margin:0;
+    color:#666;
+}
+
+.dark header p{
+    color:#aaa;
+}
+
+.topbar{
+    max-width:900px;
+    margin:15px auto 0;
+    padding:0 15px;
+    display:flex;
+    gap:10px;
+}
+
+.topbar button,
+.topbar select{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
 
 .container{
-  max-width:900px;
-  margin:auto;
-  padding:18px;
+    max-width:900px;
+    margin:30px auto;
+    padding:0 15px;
 }
 
-.section{
-  display:none;
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
 }
-.section.active{display:block}
 
 .card{
-  background:white;
-  padding:20px;
-  border-radius:18px;
-  margin-bottom:16px;
-  box-shadow:0 5px 20px #0000000d;
+    background:white;
+    border-radius:15px;
+    padding:22px;
+    box-shadow:0 3px 12px rgba(0,0,0,.07);
+    transition:.25s;
 }
+
 .dark .card{
-  background:#1b2029;
-  box-shadow:0 5px 20px #0005;
+    background:#1c2129;
+    box-shadow:0 3px 12px rgba(0,0,0,.3);
 }
 
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  margin:6px 0 12px;
-  border:1px solid #ccd2df;
-  border-radius:10px;
-  background:white;
-  color:#222;
-}
-.dark input,.dark select,.dark textarea{
-  background:#252b35;
-  color:white;
-  border-color:#414957;
+.card h2{
+    margin-top:0;
 }
 
-button.action{
-  border:0;
-  padding:11px 16px;
-  border-radius:10px;
-  background:#4f67e8;
-  color:white;
-  cursor:pointer;
-  margin:3px;
-}
-button.secondary{
-  background:#777;
+input,select,button,textarea{
+    width:100%;
+    padding:11px;
+    margin-top:8px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
 }
 
-.big{
-  font-size:48px;
-  font-weight:bold;
-  text-align:center;
-  margin:20px 0;
+textarea{
+    resize:vertical;
+    min-height:100px;
+}
+
+button{
+    background:#222;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.85;
+}
+
+.dark input,
+.dark select,
+.dark textarea{
+    background:#282e37;
+    color:#fff;
+    border-color:#555;
+}
+
+.dark button{
+    background:#eee;
+    color:#111;
 }
 
 .result{
-  padding:12px;
-  border-radius:10px;
-  background:#eef1f8;
-  margin-top:10px;
-}
-.dark .result{background:#252b35}
-
-.item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px;
-  border-bottom:1px solid #ddd;
-}
-.dark .item{border-color:#3b414c}
-
-.badge{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:20px;
-  background:#4f67e8;
-  color:white;
-  font-size:13px;
+    margin-top:15px;
+    padding:15px;
+    background:#f1f3f6;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    min-height:20px;
 }
 
-.schedule-row{
-  padding:12px;
-  border-radius:10px;
-  background:#eef1f8;
-  margin:7px 0;
+.dark .result{
+    background:#292f39;
 }
-.dark .schedule-row{background:#252b35}
+
+#timer{
+    font-size:42px;
+    text-align:center;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+.buttons{
+    display:flex;
+    gap:8px;
+}
+
+.buttons button{
+    flex:1;
+}
+
+.subject-row{
+    display:flex;
+    gap:7px;
+    align-items:center;
+    margin-top:8px;
+}
+
+.subject-row span{
+    flex:1;
+    padding:10px;
+    background:#f1f3f6;
+    border-radius:8px;
+}
+
+.dark .subject-row span{
+    background:#292f39;
+}
+
+.delete-btn{
+    width:auto;
+    padding:10px 14px;
+}
+
+.schedule-item{
+    padding:12px;
+    margin-top:8px;
+    border-radius:10px;
+    background:#f1f3f6;
+}
+
+.dark .schedule-item{
+    background:#292f39;
+}
+
+.break{
+    opacity:.7;
+}
 
 footer{
-  text-align:center;
-  padding:30px;
-  opacity:.6;
+    text-align:center;
+    padding:30px;
+    color:#777;
 }
 
 @media(max-width:600px){
-  .container{padding:10px}
-  .card{padding:15px}
-  .big{font-size:40px}
+    .topbar{
+        flex-direction:column;
+    }
+
+    .buttons{
+        flex-wrap:wrap;
+    }
+
+    #timer{
+        font-size:36px;
+    }
 }
 </style>
 </head>
@@ -159,369 +223,354 @@ footer{
 <body>
 
 <header>
-  <h1>📚 Study Helper</h1>
-  <p id="subtitle">공부를 더 편하게</p>
+    <h1>📚 StudyTools</h1>
+    <p id="subtitle">공부할 때 필요한 간단한 도구 모음</p>
 </header>
 
-<nav>
-  <button onclick="showSection('home')">🏠 홈</button>
-  <button onclick="showSection('dday')">📅 D-Day</button>
-  <button onclick="showSection('timer')">⏱️ 타이머</button>
-  <button onclick="showSection('calc')">🧮 계산기</button>
-  <button onclick="showSection('unit')">🔄 단위</button>
-  <button onclick="showSection('random')">🎲 랜덤</button>
-  <button onclick="showSection('schedule')">📚 스케줄</button>
-  <button onclick="showSection('settings')">⚙️ 설정</button>
-</nav>
+<div class="topbar">
+    <button onclick="toggleDark()" id="darkButton">🌙 다크모드</button>
+
+    <select id="language" onchange="changeLanguage()">
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ja">🇯🇵 日本語</option>
+    </select>
+</div>
 
 <div class="container">
 
-<!-- HOME -->
-<section id="home" class="section active">
-  <div class="card">
-    <h2>👋 <span data-ko="공부 도우미" data-en="Study Helper" data-ja="勉強ヘルパー">공부 도우미</span></h2>
-    <p>시험 준비에 필요한 기능을 한곳에 모았어.</p>
-  </div>
+<div class="grid">
 
-  <div class="card">
-    <h3>✨ 기능</h3>
-    <p>📅 시험 D-Day</p>
-    <p>⏱️ 공부 타이머</p>
-    <p>🧮 계산기</p>
-    <p>🔄 단위 변환</p>
-    <p>🎲 랜덤 문제/순서</p>
-    <p>📚 공부 스케줄 생성</p>
-    <p>🌙 다크모드</p>
-    <p>🌐 언어 변경</p>
-  </div>
-</section>
+<!-- ================= D-DAY ================= -->
 
-<!-- DDAY -->
-<section id="dday" class="section">
-  <div class="card">
-    <h2>📅 시험까지 D-Day</h2>
+<div class="card">
+    <h2>📅 <span data-ko="시험 D-Day" data-en="Exam D-Day" data-ja="試験 D-Day">시험 D-Day</span></h2>
 
-    <label>시험 이름</label>
-    <input id="examName" placeholder="예: 중간고사">
+    <input type="text" id="examName"
+           placeholder="시험 이름">
 
-    <label>시험 날짜</label>
     <input type="date" id="examDate">
 
-    <button class="action" onclick="saveDDay()">저장</button>
-
-    <div class="result" id="ddayResult">시험 날짜를 설정해줘.</div>
-  </div>
-</section>
-
-<!-- TIMER -->
-<section id="timer" class="section">
-  <div class="card">
-    <h2>⏱️ 공부 타이머</h2>
-
-    <div class="big" id="timerDisplay">25:00</div>
-
-    <input type="number" id="minutes" value="25" min="0" placeholder="분">
-    <input type="number" id="seconds" value="0" min="0" max="59" placeholder="초">
-
-    <div style="text-align:center">
-      <button class="action" onclick="startTimer()">▶️ 시작</button>
-      <button class="action secondary" onclick="pauseTimer()">⏸️ 일시정지</button>
-      <button class="action secondary" onclick="resetTimer()">🔄 초기화</button>
-    </div>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section id="calc" class="section">
-  <div class="card">
-    <h2>🧮 계산기</h2>
-
-    <input id="calcInput"
-           placeholder="예: (20+5)*3 / 2"
-           onkeydown="if(event.key==='Enter') calculate()">
-
-    <button class="action" onclick="calculate()">계산</button>
-    <button class="action secondary" onclick="document.getElementById('calcInput').value=''">
-      지우기
+    <button onclick="calculateDday()">
+        D-Day 계산
     </button>
 
-    <div class="result" id="calcResult">결과가 여기에 표시돼.</div>
-  </div>
-</section>
+    <div class="result" id="ddayResult">
+        날짜를 선택하세요.
+    </div>
+</div>
 
-<!-- UNIT -->
-<section id="unit" class="section">
-  <div class="card">
-    <h2>🔄 단위 변환</h2>
 
-    <label>종류</label>
-    <select id="unitType" onchange="updateUnits()">
-      <option value="length">길이</option>
-      <option value="weight">무게</option>
-      <option value="time">시간</option>
-      <option value="temperature">온도</option>
+<!-- ================= TIMER ================= -->
+
+<div class="card">
+    <h2>⏱️ 공부 타이머</h2>
+
+    <div id="timer">25:00</div>
+
+    <input type="number"
+           id="timerMinutes"
+           min="0"
+           placeholder="분"
+           value="25">
+
+    <input type="number"
+           id="timerSeconds"
+           min="0"
+           max="59"
+           placeholder="초"
+           value="0">
+
+    <div class="buttons">
+        <button onclick="startTimer()">시작</button>
+        <button onclick="pauseTimer()">정지</button>
+        <button onclick="resetTimer()">초기화</button>
+    </div>
+</div>
+
+
+<!-- ================= CALCULATOR ================= -->
+
+<div class="card">
+    <h2>🧮 계산기</h2>
+
+    <input type="number"
+           id="num1"
+           placeholder="첫 번째 숫자">
+
+    <select id="operator">
+        <option value="+">+</option>
+        <option value="-">−</option>
+        <option value="*">×</option>
+        <option value="/">÷</option>
     </select>
 
-    <input type="number" id="unitValue" value="1">
+    <input type="number"
+           id="num2"
+           placeholder="두 번째 숫자">
+
+    <button onclick="calculate()">
+        계산
+    </button>
+
+    <div class="result" id="calcResult">
+        결과
+    </div>
+</div>
+
+
+<!-- ================= UNIT ================= -->
+
+<div class="card">
+    <h2>🔄 단위 변환</h2>
+
+    <select id="unitType" onchange="changeUnitType()">
+        <option value="length">길이</option>
+        <option value="weight">무게</option>
+        <option value="time">시간</option>
+        <option value="temperature">온도</option>
+    </select>
+
+    <input type="number"
+           id="unitValue"
+           placeholder="값">
 
     <select id="fromUnit"></select>
+
     <select id="toUnit"></select>
 
-    <button class="action" onclick="convertUnit()">변환</button>
+    <button onclick="convertUnit()">
+        변환
+    </button>
 
-    <div class="result" id="unitResult"></div>
-  </div>
-</section>
+    <div class="result" id="unitResult">
+        결과
+    </div>
+</div>
 
-<!-- RANDOM -->
-<section id="random" class="section">
-  <div class="card">
-    <h2>🎲 랜덤 문제 / 순서 뽑기</h2>
 
-    <textarea id="randomItems"
-      rows="8"
-      placeholder="한 줄에 하나씩 입력&#10;수학&#10;영어&#10;과학&#10;사회"></textarea>
+<!-- ================= RANDOM ================= -->
 
-    <button class="action" onclick="randomPick()">🎲 뽑기</button>
-    <button class="action secondary" onclick="shuffleItems()">🔀 순서 섞기</button>
+<div class="card">
+    <h2>🎲 랜덤 뽑기</h2>
 
-    <div class="result" id="randomResult">여기에 결과가 나와.</div>
-  </div>
-</section>
+    <textarea id="randomInput"
+        placeholder="한 줄에 하나씩 입력하거나 쉼표로 구분&#10;철수&#10;영희&#10;민수"></textarea>
 
-<!-- SCHEDULE -->
-<section id="schedule" class="section">
-  <div class="card">
-    <h2>📚 공부 스케줄 생성</h2>
+    <button onclick="randomPick()">
+        🎯 랜덤 선택
+    </button>
 
-    <label>시작 시간</label>
-    <input type="time" id="startTime" value="09:00">
+    <button onclick="shuffleRandom()">
+        🔀 순서 섞기
+    </button>
 
-    <label>공부할 총 시간 (분)</label>
-    <input type="number" id="studyTotal" value="120" min="10">
+    <div class="result" id="randomResult">
+        결과
+    </div>
+</div>
 
-    <label>과목</label>
-    <input id="subjectInput" placeholder="예: 수학">
 
-    <label>과목별 공부 시간 (분)</label>
-    <input type="number" id="subjectMinutes" value="30" min="1">
+<!-- ================= STUDY SCHEDULE ================= -->
 
-    <button class="action" onclick="addSubject()">➕ 과목 추가</button>
+<div class="card">
+    <h2>📚 공부 스케줄</h2>
+
+    <input type="time"
+           id="startTime"
+           value="09:00">
+
+    <input type="number"
+           id="breakTime"
+           value="10"
+           min="0"
+           placeholder="휴식 시간(분)">
+
+    <input type="text"
+           id="subjectName"
+           placeholder="과목 이름">
+
+    <input type="number"
+           id="subjectTime"
+           min="1"
+           placeholder="공부 시간(분)">
+
+    <button onclick="addSubject()">
+        ➕ 과목 추가
+    </button>
 
     <div id="subjectList"></div>
 
-    <button class="action" onclick="generateSchedule()">📅 스케줄 생성</button>
+    <button onclick="makeSchedule()">
+        📅 스케줄 만들기
+    </button>
 
     <div id="scheduleResult"></div>
-  </div>
-</section>
+</div>
 
-<!-- SETTINGS -->
-<section id="settings" class="section">
-  <div class="card">
+
+<!-- ================= SETTINGS ================= -->
+
+<div class="card">
     <h2>⚙️ 설정</h2>
 
-    <label>언어</label>
-    <select id="language" onchange="changeLanguage()">
-      <option value="ko">한국어</option>
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-    </select>
+    <p>
+        다크모드와 언어 설정은 이 기기에 자동으로 저장됩니다.
+    </p>
 
-    <br>
-
-    <button class="action" onclick="toggleDark()">
-      🌙 다크모드 전환
+    <button onclick="resetSettings()">
+        설정 초기화
     </button>
+</div>
 
-    <button class="action secondary" onclick="resetSettings()">
-      🔄 설정 초기화
-    </button>
-  </div>
-</section>
-
+</div>
 </div>
 
 <footer>
-  Study Helper • 모든 기능은 이 브라우저에서 작동합니다.
+    StudyTools © 2026
 </footer>
 
+
 <script>
-/* =========================
-   SECTION
-========================= */
-
-function showSection(id){
-  document.querySelectorAll(".section").forEach(s=>{
-    s.classList.remove("active");
-  });
-
-  document.getElementById(id).classList.add("active");
-}
-
-
-/* =========================
-   DARK MODE
-========================= */
-
-function toggleDark(){
-  document.body.classList.toggle("dark");
-
-  localStorage.setItem(
-    "darkMode",
-    document.body.classList.contains("dark")
-  );
-}
-
-if(localStorage.getItem("darkMode")==="true"){
-  document.body.classList.add("dark");
-}
-
-
-/* =========================
-   LANGUAGE
-========================= */
-
-function changeLanguage(){
-  const lang=document.getElementById("language").value;
-
-  localStorage.setItem("language",lang);
-
-  const texts=document.querySelectorAll("[data-ko]");
-
-  texts.forEach(el=>{
-    el.textContent=el.getAttribute("data-"+lang);
-  });
-
-  if(lang==="en"){
-    document.getElementById("subtitle").textContent="Study smarter, not harder";
-  }else if(lang==="ja"){
-    document.getElementById("subtitle").textContent="もっと便利に勉強しよう";
-  }else{
-    document.getElementById("subtitle").textContent="공부를 더 편하게";
-  }
-}
-
-const savedLang=localStorage.getItem("language");
-if(savedLang){
-  document.getElementById("language").value=savedLang;
-  changeLanguage();
-}
-
 
 /* =========================
    D-DAY
 ========================= */
 
-function saveDDay(){
-  const name=document.getElementById("examName").value || "시험";
-  const date=document.getElementById("examDate").value;
+function calculateDday(){
 
-  if(!date){
-    alert("시험 날짜를 선택해줘!");
-    return;
-  }
+    const input =
+        document.getElementById("examDate").value;
 
-  localStorage.setItem("examName",name);
-  localStorage.setItem("examDate",date);
+    const name =
+        document.getElementById("examName").value || "시험";
 
-  updateDDay();
+    if(!input){
+
+        document.getElementById("ddayResult").innerText =
+            "날짜를 선택하세요.";
+
+        return;
+    }
+
+    const today = new Date();
+
+    today.setHours(0,0,0,0);
+
+    const target = new Date(input);
+
+    target.setHours(0,0,0,0);
+
+    const difference =
+        Math.ceil(
+            (target-today) /
+            (1000*60*60*24)
+        );
+
+    let message;
+
+    if(difference>0){
+
+        message =
+            `${name}<br><strong>D-${difference}</strong>`;
+
+    }else if(difference===0){
+
+        message =
+            `${name}<br>🎉 <strong>D-DAY!</strong>`;
+
+    }else{
+
+        message =
+            `${name}<br>시험이 ${Math.abs(difference)}일 지났습니다.`;
+    }
+
+    document.getElementById("ddayResult").innerHTML =
+        message;
+
+    localStorage.setItem("examName",name);
+    localStorage.setItem("examDate",input);
 }
-
-function updateDDay(){
-  const name=localStorage.getItem("examName");
-  const date=localStorage.getItem("examDate");
-
-  if(!name || !date) return;
-
-  const now=new Date();
-  const exam=new Date(date+"T00:00:00");
-
-  const diff=exam-now;
-  const days=Math.ceil(diff/(1000*60*60*24));
-
-  let text;
-
-  if(days>0){
-    text=`📅 ${name}<br><strong>D-${days}</strong>`;
-  }else if(days===0){
-    text=`🎉 ${name}<br><strong>D-DAY!</strong>`;
-  }else{
-    text=`${name}<br>시험이 ${Math.abs(days)}일 지났어.`;
-  }
-
-  document.getElementById("ddayResult").innerHTML=text;
-}
-
-if(localStorage.getItem("examName")){
-  document.getElementById("examName").value=
-    localStorage.getItem("examName");
-  document.getElementById("examDate").value=
-    localStorage.getItem("examDate");
-
-  updateDDay();
-}
-
-setInterval(updateDDay,60000);
 
 
 /* =========================
    TIMER
 ========================= */
 
-let timer=null;
-let remaining=1500;
+let timerSeconds = 25*60;
+let timerInterval = null;
 
-function updateTimerDisplay(){
-  const min=Math.floor(remaining/60);
-  const sec=remaining%60;
+function updateTimer(){
 
-  document.getElementById("timerDisplay").textContent=
-    String(min).padStart(2,"0")+":"+
-    String(sec).padStart(2,"0");
+    const minutes =
+        Math.floor(timerSeconds/60);
+
+    const seconds =
+        timerSeconds%60;
+
+    document.getElementById("timer").innerText =
+        String(minutes).padStart(2,"0")
+        +":"
+        +String(seconds).padStart(2,"0");
 }
 
 function startTimer(){
 
-  if(timer) return;
+    if(timerInterval!==null) return;
 
-  if(remaining<=0){
-    const m=parseInt(document.getElementById("minutes").value)||0;
-    const s=parseInt(document.getElementById("seconds").value)||0;
+    if(timerSeconds<=0){
 
-    remaining=m*60+s;
-  }
+        const min =
+            Number(document.getElementById("timerMinutes").value)||0;
 
-  if(remaining<=0){
-    alert("시간을 설정해줘!");
-    return;
-  }
+        const sec =
+            Number(document.getElementById("timerSeconds").value)||0;
 
-  timer=setInterval(()=>{
-    remaining--;
-    updateTimerDisplay();
-
-    if(remaining<=0){
-      clearInterval(timer);
-      timer=null;
-      alert("⏰ 공부 시간이 끝났어!");
+        timerSeconds =
+            min*60+sec;
     }
-  },1000);
+
+    timerInterval=setInterval(()=>{
+
+        if(timerSeconds>0){
+
+            timerSeconds--;
+
+            updateTimer();
+
+        }else{
+
+            clearInterval(timerInterval);
+
+            timerInterval=null;
+
+            alert("🎉 공부 시간이 끝났습니다!");
+        }
+
+    },1000);
 }
 
 function pauseTimer(){
-  clearInterval(timer);
-  timer=null;
+
+    clearInterval(timerInterval);
+
+    timerInterval=null;
 }
 
 function resetTimer(){
-  pauseTimer();
 
-  const m=parseInt(document.getElementById("minutes").value)||0;
-  const s=parseInt(document.getElementById("seconds").value)||0;
+    pauseTimer();
 
-  remaining=m*60+s;
-  updateTimerDisplay();
+    const min =
+        Number(document.getElementById("timerMinutes").value)||25;
+
+    const sec =
+        Number(document.getElementById("timerSeconds").value)||0;
+
+    timerSeconds =
+        min*60+sec;
+
+    updateTimer();
 }
 
 
@@ -531,119 +580,163 @@ function resetTimer(){
 
 function calculate(){
 
-  const input=document.getElementById("calcInput").value.trim();
+    const num1 =
+        Number(document.getElementById("num1").value);
 
-  if(!input){
-    return;
-  }
+    const num2 =
+        Number(document.getElementById("num2").value);
 
-  try{
+    const operator =
+        document.getElementById("operator").value;
 
-    if(!/^[0-9+\-*/().%\s]+$/.test(input)){
-      throw new Error();
+    let result;
+
+    if(operator==="+")
+        result=num1+num2;
+
+    else if(operator==="-")
+        result=num1-num2;
+
+    else if(operator==="*")
+        result=num1*num2;
+
+    else if(operator==="/"){
+
+        if(num2===0)
+            result="0으로 나눌 수 없습니다.";
+        else
+            result=num1/num2;
     }
 
-    const result=Function('"use strict";return ('+input+')')();
-
-    if(!Number.isFinite(result)){
-      throw new Error();
-    }
-
-    document.getElementById("calcResult").textContent=
-      "결과: "+result;
-
-  }catch{
-    document.getElementById("calcResult").textContent=
-      "계산할 수 없는 식이야.";
-  }
+    document.getElementById("calcResult").innerText =
+        result;
 }
 
 
 /* =========================
-   UNIT CONVERTER
+   UNIT
 ========================= */
 
-const units={
-  length:{
-    m:1,
-    km:1000,
-    cm:0.01,
-    mm:0.001
-  },
+const unitData={
 
-  weight:{
-    kg:1,
-    g:0.001,
-    mg:0.000001
-  },
+    length:{
+        m:1,
+        km:1000,
+        cm:0.01,
+        mm:0.001
+    },
 
-  time:{
-    sec:1,
-    min:60,
-    hour:3600,
-    day:86400
-  }
+    weight:{
+        kg:1,
+        g:0.001,
+        mg:0.000001
+    },
+
+    time:{
+        sec:1,
+        min:60,
+        hour:3600,
+        day:86400
+    }
 };
 
-function updateUnits(){
+function changeUnitType(){
 
-  const type=document.getElementById("unitType").value;
+    const type =
+        document.getElementById("unitType").value;
 
-  const from=document.getElementById("fromUnit");
-  const to=document.getElementById("toUnit");
+    const from =
+        document.getElementById("fromUnit");
 
-  from.innerHTML="";
-  to.innerHTML="";
+    const to =
+        document.getElementById("toUnit");
 
-  if(type==="temperature"){
-    ["C","F","K"].forEach(u=>{
-      from.innerHTML+=`<option value="${u}">${u}</option>`;
-      to.innerHTML+=`<option value="${u}">${u}</option>`;
+    from.innerHTML="";
+    to.innerHTML="";
+
+    if(type==="temperature"){
+
+        ["℃","℉","K"].forEach(unit=>{
+
+            from.innerHTML+=
+                `<option value="${unit}">${unit}</option>`;
+
+            to.innerHTML+=
+                `<option value="${unit}">${unit}</option>`;
+        });
+
+        return;
+    }
+
+    Object.keys(unitData[type]).forEach(unit=>{
+
+        from.innerHTML+=
+            `<option value="${unit}">${unit}</option>`;
+
+        to.innerHTML+=
+            `<option value="${unit}">${unit}</option>`;
     });
-    return;
-  }
 
-  Object.keys(units[type]).forEach(u=>{
-    from.innerHTML+=`<option value="${u}">${u}</option>`;
-    to.innerHTML+=`<option value="${u}">${u}</option>`;
-  });
-
-  to.selectedIndex=1;
+    to.selectedIndex=1;
 }
 
 function convertUnit(){
 
-  const type=document.getElementById("unitType").value;
-  const value=parseFloat(document.getElementById("unitValue").value);
+    const type =
+        document.getElementById("unitType").value;
 
-  const from=document.getElementById("fromUnit").value;
-  const to=document.getElementById("toUnit").value;
+    const value =
+        Number(document.getElementById("unitValue").value);
 
-  let result;
+    const from =
+        document.getElementById("fromUnit").value;
 
-  if(type==="temperature"){
+    const to =
+        document.getElementById("toUnit").value;
 
-    let c;
+    if(isNaN(value)){
 
-    if(from==="C") c=value;
-    if(from==="F") c=(value-32)*5/9;
-    if(from==="K") c=value-273.15;
+        document.getElementById("unitResult").innerText =
+            "숫자를 입력하세요.";
 
-    if(to==="C") result=c;
-    if(to==="F") result=c*9/5+32;
-    if(to==="K") result=c+273.15;
+        return;
+    }
 
-  }else{
+    let result;
 
-    result=value*units[type][from]/units[type][to];
+    if(type==="temperature"){
 
-  }
+        let celsius;
 
-  document.getElementById("unitResult").textContent=
-    `${value} ${from} = ${Number(result.toFixed(8))} ${to}`;
+        if(from==="℃")
+            celsius=value;
+
+        if(from==="℉")
+            celsius=(value-32)*5/9;
+
+        if(from==="K")
+            celsius=value-273.15;
+
+        if(to==="℃")
+            result=celsius;
+
+        if(to==="℉")
+            result=celsius*9/5+32;
+
+        if(to==="K")
+            result=celsius+273.15;
+
+    }else{
+
+        result =
+            value *
+            unitData[type][from] /
+            unitData[type][to];
+    }
+
+    document.getElementById("unitResult").innerText =
+        `${value} ${from} = ${Number(result.toFixed(8))} ${to}`;
 }
-
-updateUnits();
 
 
 /* =========================
@@ -652,45 +745,60 @@ updateUnits();
 
 function getRandomItems(){
 
-  return document.getElementById("randomItems")
-    .value
-    .split("\n")
-    .map(x=>x.trim())
-    .filter(x=>x);
+    return document
+        .getElementById("randomInput")
+        .value
+        .split(/[\n,]+/)
+        .map(x=>x.trim())
+        .filter(x=>x);
 }
 
 function randomPick(){
 
-  const items=getRandomItems();
+    const items=getRandomItems();
 
-  if(items.length===0){
-    alert("항목을 입력해줘!");
-    return;
-  }
+    if(items.length===0){
 
-  const item=items[Math.floor(Math.random()*items.length)];
+        document.getElementById("randomResult").innerText =
+            "항목을 입력하세요.";
 
-  document.getElementById("randomResult").innerHTML=
-    "🎯 뽑힌 항목<br><strong>"+item+"</strong>";
+        return;
+    }
+
+    const index =
+        Math.floor(Math.random()*items.length);
+
+    document.getElementById("randomResult").innerHTML =
+        "🎯 <strong>"+items[index]+"</strong>";
 }
 
-function shuffleItems(){
+function shuffleRandom(){
 
-  const items=getRandomItems();
+    const items=getRandomItems();
 
-  if(items.length===0){
-    alert("항목을 입력해줘!");
-    return;
-  }
+    if(items.length===0){
 
-  for(let i=items.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [items[i],items[j]]=[items[j],items[i]];
-  }
+        document.getElementById("randomResult").innerText =
+            "항목을 입력하세요.";
 
-  document.getElementById("randomResult").innerHTML=
-    "<strong>🔀 섞인 순서</strong><br>"+
-    items.map((x,i)=>(i+1)+". "+x).join("<br>");
+        return;
+    }
+
+    for(let i=items.length-1;i>0;i--){
+
+        const j=
+            Math.floor(Math.random()*(i+1));
+
+        [items[i],items[j]]=
+            [items[j],items[i]];
+    }
+
+    document.getElementById("randomResult").innerHTML =
+        "<strong>🔀 섞인 순서</strong><br>"
+        +
+        items.map((x,i)=>
+            `${i+1}. ${x}`
+        ).join("<br>");
 }
 
 
@@ -702,107 +810,186 @@ let subjects=[];
 
 function addSubject(){
 
-  const name=document.getElementById("subjectInput").value.trim();
-  const minutes=parseInt(
-    document.getElementById("subjectMinutes").value
-  );
+    const name =
+        document.getElementById("subjectName").value.trim();
 
-  if(!name || !minutes){
-    alert("과목과 시간을 입력해줘!");
-    return;
-  }
+    const time =
+        Number(document.getElementById("subjectTime").value);
 
-  subjects.push({
-    name:name,
-    minutes:minutes
-  });
+    if(!name || time<=0){
 
-  document.getElementById("subjectInput").value="";
+        alert("과목과 공부 시간을 입력하세요.");
 
-  renderSubjects();
-}
+        return;
+    }
 
-function removeSubject(index){
-  subjects.splice(index,1);
-  renderSubjects();
+    subjects.push({
+        name:name,
+        time:time
+    });
+
+    document.getElementById("subjectName").value="";
+    document.getElementById("subjectTime").value="";
+
+    renderSubjects();
 }
 
 function renderSubjects(){
 
-  const list=document.getElementById("subjectList");
+    const list =
+        document.getElementById("subjectList");
 
-  list.innerHTML=subjects.map((s,i)=>`
-    <div class="item">
-      <span>📖 ${s.name} (${s.minutes}분)</span>
-      <button class="action secondary"
-        onclick="removeSubject(${i})">삭제</button>
-    </div>
-  `).join("");
+    list.innerHTML="";
+
+    subjects.forEach((subject,index)=>{
+
+        const row=document.createElement("div");
+
+        row.className="subject-row";
+
+        row.innerHTML=`
+            <span>
+                📖 ${subject.name}
+                (${subject.time}분)
+            </span>
+
+            <button
+                class="delete-btn"
+                onclick="deleteSubject(${index})">
+                삭제
+            </button>
+        `;
+
+        list.appendChild(row);
+    });
 }
 
-function generateSchedule(){
+function deleteSubject(index){
 
-  if(subjects.length===0){
-    alert("과목을 먼저 추가해줘!");
-    return;
-  }
+    subjects.splice(index,1);
 
-  let [hour,minute]=
-    document.getElementById("startTime").value
-      .split(":").map(Number);
+    renderSubjects();
+}
 
-  const total=parseInt(
-    document.getElementById("studyTotal").value
-  );
+function makeSchedule(){
 
-  let result="";
-  let accumulated=0;
+    if(subjects.length===0){
 
-  subjects.forEach((s,index)=>{
+        alert("과목을 먼저 추가하세요.");
 
-    if(accumulated>=total) return;
-
-    const start=`${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
-
-    minute+=s.minutes;
-
-    while(minute>=60){
-      minute-=60;
-      hour++;
+        return;
     }
 
-    const end=`${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+    let time =
+        document.getElementById("startTime").value;
 
-    result+=`
-      <div class="schedule-row">
-        ⏰ <strong>${start} ~ ${end}</strong><br>
-        📖 ${s.name} — ${s.minutes}분
-      </div>
-    `;
+    let [hour,minute] =
+        time.split(":").map(Number);
 
-    accumulated+=s.minutes;
+    const breakTime =
+        Number(document.getElementById("breakTime").value)||0;
 
-    if(accumulated<total && index<subjects.length-1){
+    let html =
+        "<h3>📅 오늘의 공부 스케줄</h3>";
 
-      result+=`
-        <div class="schedule-row">
-          ☕ <strong>10분 휴식</strong>
-        </div>
-      `;
+    subjects.forEach((subject,index)=>{
 
-      minute+=10;
+        const start =
+            formatTime(hour,minute);
 
-      while(minute>=60){
-        minute-=60;
-        hour++;
-      }
+        minute += subject.time;
 
-      accumulated+=10;
+        while(minute>=60){
+
+            minute-=60;
+            hour++;
+        }
+
+        const end =
+            formatTime(hour,minute);
+
+        html+=`
+            <div class="schedule-item">
+                ⏰ <strong>${start} ~ ${end}</strong><br>
+                📖 ${subject.name}
+                (${subject.time}분)
+            </div>
+        `;
+
+        if(index<subjects.length-1 && breakTime>0){
+
+            html+=`
+                <div class="schedule-item break">
+                    ☕ ${breakTime}분 휴식
+                </div>
+            `;
+
+            minute+=breakTime;
+
+            while(minute>=60){
+
+                minute-=60;
+                hour++;
+            }
+        }
+    });
+
+    document.getElementById("scheduleResult").innerHTML =
+        html;
+}
+
+function formatTime(hour,minute){
+
+    return String(hour).padStart(2,"0")
+        +":"
+        +String(minute).padStart(2,"0");
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
+}
+
+
+/* =========================
+   LANGUAGE
+========================= */
+
+function changeLanguage(){
+
+    const lang =
+        document.getElementById("language").value;
+
+    localStorage.setItem("language",lang);
+
+    const subtitle =
+        document.getElementById("subtitle");
+
+    if(lang==="en"){
+
+        subtitle.innerText =
+            "Simple tools you need for studying";
+
+    }else if(lang==="ja"){
+
+        subtitle.innerText =
+            "勉強に必要な便利なツール";
+
+    }else{
+
+        subtitle.innerText =
+            "공부할 때 필요한 간단한 도구 모음";
     }
-  });
-
-  document.getElementById("scheduleResult").innerHTML=
-    "<h3>📅 오늘의 공부 스케줄</h3>"+result;
 }
 
 
@@ -812,20 +999,69 @@ function generateSchedule(){
 
 function resetSettings(){
 
-  if(!confirm("저장된 설정을 초기화할까?")) return;
+    if(!confirm("저장된 설정을 초기화할까요?"))
+        return;
 
-  localStorage.clear();
+    localStorage.removeItem("darkMode");
+    localStorage.removeItem("language");
+    localStorage.removeItem("examName");
+    localStorage.removeItem("examDate");
 
-  document.body.classList.remove("dark");
+    document.body.classList.remove("dark");
 
-  document.getElementById("language").value="ko";
+    document.getElementById("language").value="ko";
 
-  changeLanguage();
+    document.getElementById("examName").value="";
+    document.getElementById("examDate").value="";
 
-  alert("설정이 초기화됐어.");
+    document.getElementById("ddayResult").innerText =
+        "날짜를 선택하세요.";
+
+    changeLanguage();
 }
 
-updateTimerDisplay();
+
+/* =========================
+   LOAD SETTINGS
+========================= */
+
+if(localStorage.getItem("darkMode")==="true"){
+
+    document.body.classList.add("dark");
+}
+
+const savedLanguage =
+    localStorage.getItem("language");
+
+if(savedLanguage){
+
+    document.getElementById("language").value =
+        savedLanguage;
+
+    changeLanguage();
+}
+
+const savedExamName =
+    localStorage.getItem("examName");
+
+const savedExamDate =
+    localStorage.getItem("examDate");
+
+if(savedExamName)
+    document.getElementById("examName").value =
+        savedExamName;
+
+if(savedExamDate){
+
+    document.getElementById("examDate").value =
+        savedExamDate;
+
+    calculateDday();
+}
+
+changeUnitType();
+updateTimer();
+
 </script>
 
 </body>
